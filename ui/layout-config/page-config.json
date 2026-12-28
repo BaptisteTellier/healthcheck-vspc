@@ -1,0 +1,17 @@
+{
+    "version": "9.4.0.0",
+    "title": "Health Check",
+    "internals": [
+        {
+            "roles": ["PortalAdministrator"],
+            "location": {
+                "pathFromRoot": ["plugins"],
+                "pagePath": "pluginHealthCheck"
+            },
+            "innerRouting": true,
+            "groupId": "Catalog",
+            "groupTitle": "PLUGIN_LIBRARY",
+            "groupKey": "pluginHealthCheck"
+        }
+    ]
+}

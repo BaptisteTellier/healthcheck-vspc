@@ -1,0 +1,1279 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0-rev0",
+    "title": "Health Check plugin API 1.0",
+    "description": "The API that the pages of the plugin call, proxied by VSPC at /plugins/{pluginId}/."
+  },
+  "basePath": "/",
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/v1/healthchecks/servers/page": {
+      "post": {
+        "tags": [
+          "HealthChecks"
+        ],
+        "operationId": "getBackupServers",
+        "summary": "One page of the managed backup servers, each with its last health check.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/BackupServerPageRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/BackupServerPage"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/healthchecks/run": {
+      "post": {
+        "tags": [
+          "HealthChecks"
+        ],
+        "operationId": "runHealthChecks",
+        "summary": "Queues a health check of the selected backup servers and returns at once.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/RunHealthChecksRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OperationResult"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/healthchecks/runs/page": {
+      "post": {
+        "tags": [
+          "HealthChecks"
+        ],
+        "operationId": "getHealthRuns",
+        "summary": "One page of the health checks, newest first.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/HealthRunPageRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/HealthRunPage"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/healthchecks/reports/{runId}": {
+      "get": {
+        "tags": [
+          "HealthChecks"
+        ],
+        "operationId": "getHealthReport",
+        "summary": "The report of one completed health check.",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/HealthReport"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/healthchecks/reports/{runId}/html": {
+      "get": {
+        "tags": [
+          "HealthChecks"
+        ],
+        "operationId": "exportHealthReport",
+        "summary": "The report as one HTML file.",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "anonymized",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ReportFile"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/healthchecks/reports/{runId}/email": {
+      "post": {
+        "tags": [
+          "HealthChecks"
+        ],
+        "operationId": "emailHealthReport",
+        "summary": "Sends the findings of the report by e-mail.",
+        "parameters": [
+          {
+            "name": "runId",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OperationResult"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "getSettings",
+        "summary": "The settings of the plugin.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PluginSettings"
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "saveSettings",
+        "summary": "Saves the settings of the plugin.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PluginSettings"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PluginSettings"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/email/capabilities": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "getNotificationCapabilities",
+        "summary": "Whether VSPC can send e-mail for the plugin.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/NotificationCapabilities"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/email/test": {
+      "post": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "sendTestNotification",
+        "summary": "Sends a test message.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OperationResult"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/about": {
+      "get": {
+        "tags": [
+          "About"
+        ],
+        "operationId": "getAbout",
+        "summary": "The version of the plugin.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PluginAbout"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/healthchecks/servers/selection": {
+      "put": {
+        "tags": [
+          "HealthChecks"
+        ],
+        "operationId": "selectBackupServers",
+        "summary": "Says which backup servers are analyzed.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/ServerSelectionRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/OperationResult"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/healthchecks/dashboard": {
+      "get": {
+        "tags": [
+          "HealthChecks"
+        ],
+        "operationId": "getDashboard",
+        "summary": "The last results of every analyzed backup server, added up.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/FleetDashboard"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/healthchecks/targets": {
+      "get": {
+        "tags": [
+          "HealthChecks"
+        ],
+        "operationId": "getReportTargets",
+        "summary": "Every managed backup server with its company, to choose a report.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ReportTargetList"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/menu": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "getPortalMenu",
+        "summary": "The pages with an entry in the Home menu of the portal.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PortalMenu"
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "operationId": "savePortalMenu",
+        "summary": "Saves the pages with an entry in the Home menu of the portal.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/PortalMenu"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/PortalMenu"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "HealthRunState": {
+      "type": "string",
+      "enum": [
+        "Queued",
+        "Running",
+        "Completed",
+        "Failed"
+      ]
+    },
+    "HealthRunTrigger": {
+      "type": "string",
+      "enum": [
+        "Manual",
+        "Scheduled"
+      ]
+    },
+    "FindingSeverity": {
+      "type": "string",
+      "enum": [
+        "Info",
+        "Warning",
+        "Critical"
+      ]
+    },
+    "FindingCategory": {
+      "type": "string",
+      "enum": [
+        "BackupServer",
+        "License",
+        "Infrastructure",
+        "Repositories",
+        "Jobs",
+        "Security"
+      ]
+    },
+    "CheckOutcome": {
+      "type": "string",
+      "enum": [
+        "Passed",
+        "Failed",
+        "NotEvaluated"
+      ]
+    },
+    "KpiTone": {
+      "type": "string",
+      "enum": [
+        "Neutral",
+        "Good",
+        "Warning",
+        "Critical"
+      ]
+    },
+    "ScheduleMode": {
+      "type": "string",
+      "enum": [
+        "Disabled",
+        "Daily",
+        "Weekly"
+      ]
+    },
+    "EmailMode": {
+      "type": "string",
+      "enum": [
+        "Never",
+        "OnProblems",
+        "Always"
+      ]
+    },
+    "WeekDay": {
+      "type": "string",
+      "enum": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ]
+    },
+    "PagingInfo": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "total",
+        "offset",
+        "limit"
+      ]
+    },
+    "OperationResult": {
+      "type": "object",
+      "properties": {
+        "succeeded": {
+          "type": "boolean"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "succeeded"
+      ]
+    },
+    "HealthRun": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "backupServerUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "serverName": {
+          "type": "string"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/definitions/HealthRunState"
+        },
+        "trigger": {
+          "$ref": "#/definitions/HealthRunTrigger"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finishedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "score": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "criticals": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "warnings": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "infos": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "error": {
+          "type": "string"
+        },
+        "jobs": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "failedJobs": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "sessionSuccessPercent": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "capacityGb": {
+          "type": "number",
+          "format": "double"
+        },
+        "freeGb": {
+          "type": "number",
+          "format": "double"
+        },
+        "licenseUsedPercent": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "licenseDaysLeft": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "compliancePercent": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "id",
+        "backupServerUid",
+        "serverName",
+        "companyName",
+        "state",
+        "trigger",
+        "createdAt",
+        "criticals",
+        "warnings",
+        "infos"
+      ]
+    },
+    "BackupServer": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "latestRun": {
+          "$ref": "#/definitions/HealthRun"
+        },
+        "latestReport": {
+          "$ref": "#/definitions/HealthRun"
+        },
+        "companyUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "analyzed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "companyName",
+        "version",
+        "companyUid",
+        "analyzed"
+      ]
+    },
+    "FleetSummary": {
+      "type": "object",
+      "properties": {
+        "servers": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "withReport": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "withCriticals": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "withWarnings": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "healthy": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "failed": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "running": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "averageScore": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "excluded": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "servers",
+        "withReport",
+        "withCriticals",
+        "withWarnings",
+        "healthy",
+        "failed",
+        "running",
+        "excluded"
+      ]
+    },
+    "BackupServerPageRequest": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "search": {
+          "type": "string"
+        },
+        "sortBy": {
+          "type": "string",
+          "description": "One of name, companyName, version, score and checkedAt. Anything else gives the lowest score first."
+        },
+        "sortDescending": {
+          "type": "boolean"
+        },
+        "onlyAnalyzed": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    },
+    "BackupServerPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/BackupServer"
+          }
+        },
+        "paging": {
+          "$ref": "#/definitions/PagingInfo"
+        },
+        "summary": {
+          "$ref": "#/definitions/FleetSummary"
+        }
+      },
+      "required": [
+        "items",
+        "paging",
+        "summary"
+      ]
+    },
+    "RunHealthChecksRequest": {
+      "type": "object",
+      "properties": {
+        "backupServerUids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "allServers": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    },
+    "HealthRunPageRequest": {
+      "type": "object",
+      "properties": {
+        "backupServerUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": []
+    },
+    "HealthRunPage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HealthRun"
+          }
+        },
+        "paging": {
+          "$ref": "#/definitions/PagingInfo"
+        }
+      },
+      "required": [
+        "items",
+        "paging"
+      ]
+    },
+    "AffectedObject": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "HealthFinding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/definitions/FindingCategory"
+        },
+        "severity": {
+          "$ref": "#/definitions/FindingSeverity"
+        },
+        "title": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "recommendation": {
+          "type": "string"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AffectedObject"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "severity",
+        "title",
+        "detail",
+        "recommendation",
+        "objects"
+      ]
+    },
+    "HealthCheckResult": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/definitions/FindingCategory"
+        },
+        "title": {
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/definitions/CheckOutcome"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "title",
+        "outcome"
+      ]
+    },
+    "HealthKpi": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "tone": {
+          "$ref": "#/definitions/KpiTone"
+        }
+      },
+      "required": [
+        "label",
+        "value",
+        "note",
+        "tone"
+      ]
+    },
+    "HealthReportColumn": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "numeric": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title",
+        "numeric"
+      ]
+    },
+    "HealthReportSection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HealthReportColumn"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "columns",
+        "rows"
+      ]
+    },
+    "HealthReportGap": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource",
+        "reason"
+      ]
+    },
+    "HealthReport": {
+      "type": "object",
+      "properties": {
+        "run": {
+          "$ref": "#/definitions/HealthRun"
+        },
+        "serverVersion": {
+          "type": "string"
+        },
+        "apiVersion": {
+          "type": "string"
+        },
+        "windowDays": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "kpis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HealthKpi"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HealthFinding"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HealthCheckResult"
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HealthReportSection"
+          }
+        },
+        "concurrency": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HealthReportGap"
+          }
+        }
+      },
+      "required": [
+        "run",
+        "serverVersion",
+        "apiVersion",
+        "windowDays",
+        "kpis",
+        "findings",
+        "checks",
+        "sections",
+        "concurrency",
+        "gaps"
+      ]
+    },
+    "ReportFile": {
+      "type": "object",
+      "properties": {
+        "fileName": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fileName",
+        "content"
+      ]
+    },
+    "NotificationCapabilities": {
+      "type": "object",
+      "properties": {
+        "canSend": {
+          "type": "boolean"
+        },
+        "smtpConfigured": {
+          "type": "boolean"
+        },
+        "senderConfigured": {
+          "type": "boolean"
+        },
+        "notificationsEnabled": {
+          "type": "boolean"
+        },
+        "senderAddress": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "canSend",
+        "smtpConfigured",
+        "senderConfigured",
+        "notificationsEnabled"
+      ]
+    },
+    "PluginSettings": {
+      "type": "object",
+      "properties": {
+        "schedule": {
+          "$ref": "#/definitions/ScheduleMode"
+        },
+        "scheduleDay": {
+          "$ref": "#/definitions/WeekDay"
+        },
+        "scheduleHour": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "windowDays": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "keepReports": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "repositoryWarningPercent": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "repositoryCriticalPercent": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "raiseAlarms": {
+          "type": "boolean"
+        },
+        "email": {
+          "$ref": "#/definitions/EmailMode"
+        },
+        "notificationAddress": {
+          "type": "string"
+        },
+        "serverTimeZone": {
+          "type": "string",
+          "description": "Read only: the time zone of the schedule."
+        }
+      },
+      "required": [
+        "schedule",
+        "scheduleDay",
+        "scheduleHour",
+        "windowDays",
+        "keepReports",
+        "repositoryWarningPercent",
+        "repositoryCriticalPercent",
+        "raiseAlarms",
+        "email"
+      ]
+    },
+    "PluginAbout": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ]
+    },
+    "ServerSelectionRequest": {
+      "type": "object",
+      "properties": {
+        "backupServerUids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "analyzed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "backupServerUids",
+        "analyzed"
+      ]
+    },
+    "FleetCheck": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "criticals": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "warnings": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "infos": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "criticals",
+        "warnings",
+        "infos"
+      ]
+    },
+    "FleetDashboard": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "$ref": "#/definitions/FleetSummary"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/FleetCheck"
+          }
+        },
+        "jobs": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "failedJobs": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "capacityGb": {
+          "type": "number",
+          "format": "double"
+        },
+        "freeGb": {
+          "type": "number",
+          "format": "double"
+        },
+        "licensesExpiring": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "required": [
+        "summary",
+        "checks",
+        "jobs",
+        "failedJobs",
+        "capacityGb",
+        "freeGb",
+        "licensesExpiring"
+      ]
+    },
+    "PortalMenu": {
+      "type": "object",
+      "properties": {
+        "servers": {
+          "type": "boolean"
+        },
+        "dashboard": {
+          "type": "boolean"
+        },
+        "reports": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "servers",
+        "dashboard",
+        "reports"
+      ]
+    },
+    "ReportTarget": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "companyUid": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "latestRun": {
+          "$ref": "#/definitions/HealthRun"
+        },
+        "latestReport": {
+          "$ref": "#/definitions/HealthRun"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "companyUid",
+        "companyName"
+      ]
+    },
+    "ReportTargetList": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ReportTarget"
+          }
+        }
+      },
+      "required": [
+        "items"
+      ]
+    }
+  }
+}

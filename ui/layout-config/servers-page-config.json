@@ -1,0 +1,20 @@
+{
+    "version": "9.4.0.0",
+    "title": "Servers and schedule",
+    "internals": [
+        {
+            "roles": [
+                "PortalAdministrator"
+            ],
+            "location": {
+                "pathFromRoot": [
+                    "",
+                    "home"
+                ],
+                "pagePath": "healthCheckServers"
+            },
+            "groupId": "HealthCheck",
+            "groupTitle": "Health Check"
+        }
+    ]
+}
