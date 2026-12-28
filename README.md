@@ -15,6 +15,28 @@ It follows the idea of [VeeamHub/veeam-healthcheck](https://github.com/VeeamHub/
 | **Dashboard** | All analyzed servers: health, the checks they fail most, sessions, capacity, licenses, compliance. |
 | **Tenant report** | A tenant, its backup server, and the full report. Exports to HTML, also anonymized, or sends the findings by e-mail. |
 
+## Screenshots
+
+**Dashboard**, from the *Home* menu of VSPC: the figures of all analyzed servers and the checks they fail most.
+
+![Dashboard in the VSPC portal](docs/images/dashboard.webp)
+
+The same page in the plugin's own window, with its four pages in the menu.
+
+![Dashboard in the window of the plugin](docs/images/plugin-dashboard.webp)
+
+**Tenant report**: the score, the findings and what to do about them, with the exports and the e-mail.
+
+![Tenant report](docs/images/tenant-report.webp)
+
+**Servers and schedule**: the schedule, the content of the reports, the thresholds and the alarms.
+
+![Servers and schedule](docs/images/servers-and-schedule.png)
+
+**Alarm**: a backup server with critical findings raises an alarm in VSPC.
+
+![Alarm in VSPC](docs/images/alarm.webp)
+
 ## How it reads a backup server
 
 VSPC forwards the requests to the VBR REST API through its management agent (*REST API Proxying*). The plugin only sends `GET`, holds no VBR credential, and opens no port on the backup server.
