@@ -1,8 +1,8 @@
 /*
  * VSPC loads this script in the portal's own page. The portal builds its menu from the layout files of the package,
- * which the plugin cannot change at run time. So this hides, in the "Health Check" group and nowhere else, the entries
+ * which the plugin cannot change at run time. So this hides, in the "Health Check Lite" group and nowhere else, the entries
  * that the Getting started page turns off.
- * The choice is in localStorage: every page of the plugin writes it when it opens.
+ * Without a choice only the dashboard shows. The choice is in localStorage: every page of the plugin writes it when it opens.
  */
 (function () {
     'use strict';
@@ -36,13 +36,13 @@
     function apply() {
         var value = read();
         var entries = {
-            'Servers and schedule': !value || value.servers !== false,
+            'Servers and schedule': !!value && value.servers === true,
             'Dashboard': !value || value.dashboard !== false,
-            'Tenant report': !value || value.reports !== false,
+            'Tenant report': !!value && value.reports === true,
         };
         document.querySelectorAll('.vm-NavigationMenu [data-selector-id="navigation-group"]').forEach(function (group) {
             var title = group.querySelector('h3');
-            if (!title || title.textContent.trim() !== 'Health Check') { return; }
+            if (!title || title.textContent.trim() !== 'Health Check Lite') { return; }
             group.querySelectorAll('button').forEach(function (button) {
                 var text = button.textContent.trim();
                 if (Object.prototype.hasOwnProperty.call(entries, text)) { show(button.closest('li') || button, entries[text]); }

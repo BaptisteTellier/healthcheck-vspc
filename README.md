@@ -1,6 +1,8 @@
-# Health Check for VSPC
+# Health Check Lite for VSPC
 
-A plugin for **Veeam Service Provider Console (VSPC) 9.4** that checks the health of the Veeam Backup & Replication servers you manage: a score, findings with recommendations, and a full report for each server.
+A plugin for **Veeam Service Provider Console (VSPC) 9.4** with the essential health checks of the Veeam Backup & Replication servers you manage: a score, findings with recommendations, and a full report for each server.
+
+**What Lite means.** More than 30 checks of the things that go wrong most: configuration backup, license, servers and proxies, repositories, immutability, encryption, jobs and malware events. Next to them it shows the results of the *Security & Compliance Analyzer* that is part of VBR. It does not try to be a full audit.
 
 It follows the idea of [VeeamHub/veeam-healthcheck](https://github.com/VeeamHub/veeam-healthcheck), without anything to install or run on the backup servers.
 
@@ -10,12 +12,14 @@ It follows the idea of [VeeamHub/veeam-healthcheck](https://github.com/VeeamHub/
 
 | Page | What it does |
 |---|---|
-| **Getting started** | Explains the plugin, and chooses which pages also appear in the *Home* menu of VSPC. |
+| **Getting started** | Explains the plugin, and chooses which pages also appear in the *Home* menu of VSPC. Only the dashboard does at first. |
 | **Servers and schedule** | Which backup servers are analyzed, when, the thresholds, the alarms and the e-mail summary. |
 | **Dashboard** | All analyzed servers: health, the checks they fail most, sessions, capacity, licenses, compliance. |
 | **Tenant report** | A tenant, its backup server, and the full report. Exports to HTML, also anonymized, or sends the findings by e-mail. |
 
 ## Screenshots
+
+They are from version 1.0, when the plugin was named Health Check.
 
 **Dashboard**, from the *Home* menu of VSPC: the figures of all analyzed servers and the checks they fail most.
 
@@ -60,7 +64,7 @@ The VBR REST API has no data for tape, SureBackup labs, Cloud Connect, CPU and m
 
 ### With Plugin Manager
 
-[Plugin Manager](https://github.com/VeeamHub/veeam-custom-plugins), by VeeamHub, installs and updates VSPC plugins from a catalog. Once Health Check is in the catalog, find it in the list and choose **Install**.
+[Plugin Manager](https://github.com/VeeamHub/veeam-custom-plugins), by VeeamHub, installs and updates VSPC plugins from a catalog. Once Health Check Lite is in the catalog, find it in the list and choose **Install**.
 
 ### By hand
 

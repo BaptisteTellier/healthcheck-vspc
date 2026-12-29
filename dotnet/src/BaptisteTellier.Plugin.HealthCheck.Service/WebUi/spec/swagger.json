@@ -2,7 +2,7 @@
   "swagger": "2.0",
   "info": {
     "version": "1.0-rev0",
-    "title": "Health Check plugin API 1.0",
+    "title": "Health Check Lite plugin API 1.0",
     "description": "The API that the pages of the plugin call, proxied by VSPC at /plugins/{pluginId}/."
   },
   "basePath": "/",

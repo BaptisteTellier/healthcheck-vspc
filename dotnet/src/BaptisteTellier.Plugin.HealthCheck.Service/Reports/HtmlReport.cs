@@ -44,7 +44,7 @@ public static class HtmlReport
             Section(html, section);
         Gaps(html, report);
 
-        html.Append("</main><footer>Made by the Health Check plugin for Veeam Service Provider Console, a community project inspired by VeeamHub/veeam-healthcheck. Not an official Veeam report.</footer></body></html>");
+        html.Append("</main><footer>Made by the Health Check Lite plugin for Veeam Service Provider Console, a community project inspired by VeeamHub/veeam-healthcheck. Not an official Veeam report.</footer></body></html>");
         return html.ToString();
     }
 

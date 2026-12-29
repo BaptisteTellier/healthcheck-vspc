@@ -14,7 +14,7 @@
                 "pagePath": "healthCheckReport"
             },
             "groupId": "HealthCheck",
-            "groupTitle": "Health Check"
+            "groupTitle": "Health Check Lite"
         }
     ]
 }

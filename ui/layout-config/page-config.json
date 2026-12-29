@@ -1,6 +1,6 @@
 {
     "version": "9.4.0.0",
-    "title": "Health Check",
+    "title": "Health Check Lite",
     "internals": [
         {
             "roles": ["PortalAdministrator"],

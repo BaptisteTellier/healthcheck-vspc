@@ -50,8 +50,8 @@ export const coreModuleConfig: PluginCoreModuleConfig = {
 
     defaultAppData: {
         portalLogo: <Widgets size={ICON_SIZES.xl} />,
-        fixedPortalName: 'Health Check',
-        defaultPortalName: 'Health Check',
+        fixedPortalName: 'Health Check Lite',
+        defaultPortalName: 'Health Check Lite',
     },
 
     addonsConfig: [VspcAddonNames.PortalFeatures],

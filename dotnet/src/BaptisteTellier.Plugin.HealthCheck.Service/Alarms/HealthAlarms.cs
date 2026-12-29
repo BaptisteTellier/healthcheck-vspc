@@ -18,7 +18,7 @@ public sealed class HealthAlarms : IPluginAlarmTemplateSource
             Name: CriticalName,
             KnowledgeSummary: "The last health check of a Veeam Backup & Replication server has at least one critical finding.",
             KnowledgeCause: "A part of the backup infrastructure needs an action, such as an offline repository, a missing configuration backup or backups that are not immutable.",
-            KnowledgeResolution: "Open the Health Check plugin, open the last report of the server and follow the recommendations. The next health check without a critical finding resolves the alarm."),
+            KnowledgeResolution: "Open the Health Check Lite plugin, open the last report of the server and follow the recommendations. The next health check without a critical finding resolves the alarm."),
     ];
 
     /// <summary>Derived from the server, so that every run updates one alarm. VSPC drops an id that has a ':'.</summary>
@@ -42,7 +42,7 @@ public sealed class HealthAlarmPublisher
         if (!enabled || run.Criticals == 0)
         {
             return _alarms.ResolveAsync(
-                id, comment: enabled ? "The last health check has no critical finding." : "The alarms of the Health Check plugin are turned off.", ct);
+                id, comment: enabled ? "The last health check has no critical finding." : "The alarms of the Health Check Lite plugin are turned off.", ct);
         }
 
         return _alarms.ActivateAsync(

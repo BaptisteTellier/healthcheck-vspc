@@ -71,7 +71,7 @@ public sealed class SettingsControllerImpl : CVeeamControllerImplementationBase
             CancellationToken.None);
 
         if (diff.HasChanges)
-            await _audit.RecordAsync(diff.ToEvent("settings.changed", "Health Check settings"));
+            await _audit.RecordAsync(diff.ToEvent("settings.changed", "Health Check Lite settings"));
 
         return ToDto(updated);
     }
@@ -96,7 +96,7 @@ public sealed class SettingsControllerImpl : CVeeamControllerImplementationBase
             CancellationToken.None);
 
         if (diff.HasChanges)
-            await _audit.RecordAsync(diff.ToEvent("settings.changed", "Health Check settings"));
+            await _audit.RecordAsync(diff.ToEvent("settings.changed", "Health Check Lite settings"));
 
         return ToMenu(updated);
     }

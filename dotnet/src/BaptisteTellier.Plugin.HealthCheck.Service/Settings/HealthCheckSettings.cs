@@ -46,10 +46,11 @@ public sealed class HealthCheckSettings
     /// </summary>
     public List<Guid> ExcludedServers { get; set; } = [];
 
-    // The pages that have an entry in the Home menu of the portal. The menu of the plugin itself always has them all.
-    public bool ServersInPortalMenu { get; set; } = true;
+    // The pages that have an entry in the Home menu of the portal. The menu of the plugin itself always has them all, so
+    // only the dashboard is there until the administrator chooses more. ui-script/portal-menu.js has the same defaults.
+    public bool ServersInPortalMenu { get; set; }
     public bool DashboardInPortalMenu { get; set; } = true;
-    public bool ReportsInPortalMenu { get; set; } = true;
+    public bool ReportsInPortalMenu { get; set; }
 
     public bool RaiseAlarms { get; set; } = true;
 

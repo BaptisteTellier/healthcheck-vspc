@@ -74,7 +74,7 @@ public sealed class HealthEmail
                 caption: shown.Count < runs.Count ? $"{shown.Count} of {runs.Count} shown" : null);
 
         if (critical + failed > 0)
-            email.Note("Open the Health Check plugin in Veeam Service Provider Console to read the reports.", PluginEmailNoteSeverity.Warning);
+            email.Note("Open the Health Check Lite plugin in Veeam Service Provider Console to read the reports.", PluginEmailNoteSeverity.Warning);
 
         return Address(email, settings).Build();
     }
@@ -108,9 +108,9 @@ public sealed class HealthEmail
 
     public static PluginEmail ComposeTest(HealthCheckSettings settings, DateTimeOffset now) =>
         Address(
-            PluginEmail.Create("Health Check test message")
-                .Title("Health Check test message")
-                .Paragraph("Veeam Service Provider Console can send the e-mails of the Health Check plugin.")
+            PluginEmail.Create("Health Check Lite test message")
+                .Title("Health Check Lite test message")
+                .Paragraph("Veeam Service Provider Console can send the e-mails of the Health Check Lite plugin.")
                 .Facts(("Sent", now.ToString("u"))),
             settings).Build();
 
